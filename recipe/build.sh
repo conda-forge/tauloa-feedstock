@@ -8,7 +8,7 @@ cp $BUILD_PREFIX/share/gnuconfig/config.* config/
 # Regenerate the configure script
 autoreconf -fvi
 
-./configure --prefix="${PREFIX}" --with-hepmc="${PREFIX}" --with-hepmc3="${PREFIX}"
+./configure --prefix="${PREFIX}" --with-hepmc="${PREFIX}" --with-hepmc3="${PREFIX}" --disable-static
 # Yes, LD=CXX is intentional..
 make -j${CPU_COUNT} LD=$CXX
 make install

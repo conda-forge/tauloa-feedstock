@@ -1,0 +1,50 @@
+From dab980d453e3504063c6fdbf1da19d519f8ab78c Mon Sep 17 00:00:00 2001
+From: Chris Burr <christopher.burr@cern.ch>
+Date: Wed, 9 Dec 2026 10:55:11 +0100
+Subject: [PATCH] Link the event record interface libraries against their
+ dependencies
+
+libTauolaHEPEVT, libTauolaHepMC and libTauolaHepMC3 use symbols from
+libTauolaCxxInterface and, for the HepMC interfaces, from HepMC/HepMC3,
+but none of them records those libraries as dependencies. They only
+link because the platform tolerates undefined symbols in shared
+libraries, and every consumer has to link the right HepMC and the C++
+interface itself, in the right order.
+
+Add the libraries to each LIBADD, using the same -L$(HEPMC*_DIR)/lib
+convention as the examples.
+---
+ src/Makefile.am | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+index 95fa81e..c7fb7cc 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -36,6 +36,8 @@ libTauolaHEPEVT_la_SOURCES =                   \
+ eventRecordInterfaces/TauolaHEPEVTEvent.cxx    \
+ eventRecordInterfaces/TauolaHEPEVTParticle.cxx
+ 
++libTauolaHEPEVT_la_LIBADD = libTauolaCxxInterface.la
++
+ if HAS_HEPMC
+   lib_LTLIBRARIES += libTauolaHepMC.la
+ 
+@@ -43,6 +45,8 @@ if HAS_HEPMC
+   eventRecordInterfaces/TauolaHepMCEvent.cxx    \
+   eventRecordInterfaces/TauolaHepMCParticle.cxx
+ 
++  libTauolaHepMC_la_LIBADD = libTauolaCxxInterface.la -L$(HEPMC_DIR)/lib -lHepMC
++
+   include_HEADERS += \
+   eventRecordInterfaces/TauolaHepMCParticle.h  \
+   eventRecordInterfaces/TauolaHepMCEvent.h
+@@ -55,6 +59,8 @@ if HAS_HEPMC3
+   eventRecordInterfaces/TauolaHepMC3Event.cxx    \
+   eventRecordInterfaces/TauolaHepMC3Particle.cxx
+ 
++  libTauolaHepMC3_la_LIBADD = libTauolaCxxInterface.la -L$(HEPMC3_DIR)/lib -lHepMC3
++
+   include_HEADERS += \
+   eventRecordInterfaces/TauolaHepMC3Particle.h  \
+   eventRecordInterfaces/TauolaHepMC3Event.h

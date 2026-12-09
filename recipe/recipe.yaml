@@ -10,6 +10,10 @@ package:
 source:
   url: https://tauolapp.web.cern.ch/tauolapp/resources/TAUOLA.${{ version }}/TAUOLA.${{ version }}-LHC.tar.gz
   sha256: 9a3d6c3fad02a594fd42f664db81f6b0bc2dfb11bbb670969405b2070ea26631
+  patches:
+    # The HEPEVT/HepMC/HepMC3 interface libraries are underlinked: they do not record
+    # libTauolaCxxInterface or HepMC(3) as dependencies. Not yet sent upstream.
+    - patches/0001-Link-the-event-record-interface-libraries-against-th.patch
 
 build:
   number: 0
