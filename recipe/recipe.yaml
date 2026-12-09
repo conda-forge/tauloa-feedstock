@@ -1,11 +1,10 @@
 schema_version: 1
 
 context:
-  name: tauloa
   version: "1.1.10"
 
 package:
-  name: ${{ name|lower }}
+  name: tauloa
   version: ${{ version }}
 
 source:
@@ -28,13 +27,9 @@ requirements:
     - libtool
     - if: unix
       then: gnuconfig
-    - pkg-config
   host:
     - hepmc2
     - hepmc3
-  run:
-    - ${{ pin_compatible('hepmc2', upper_bound="x.x.x") }}
-    - ${{ pin_compatible('hepmc3', upper_bound="x.x.x") }}
   run_exports:
     - ${{ pin_subpackage('tauloa', upper_bound='x.x.x') }}
 
