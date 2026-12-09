@@ -1,16 +1,19 @@
 schema_version: 1
 
 context:
-  name: tauloa
-  version: "1.1.9"
+  version: "1.1.10"
 
 package:
-  name: ${{ name|lower }}
+  name: tauloa
   version: ${{ version }}
 
 source:
   url: https://tauolapp.web.cern.ch/tauolapp/resources/TAUOLA.${{ version }}/TAUOLA.${{ version }}-LHC.tar.gz
-  sha256: 4eb69f38bc0163568034f95b47d1ae461becbff9935921d57e49d3583cb3c158
+  sha256: 9a3d6c3fad02a594fd42f664db81f6b0bc2dfb11bbb670969405b2070ea26631
+  patches:
+    # The HEPEVT/HepMC/HepMC3 interface libraries are underlinked: they do not record
+    # libTauolaCxxInterface or HepMC(3) as dependencies. Not yet sent upstream.
+    - patches/0001-Link-the-event-record-interface-libraries-against-th.patch
 
 build:
   number: 0
@@ -28,13 +31,9 @@ requirements:
     - libtool
     - if: unix
       then: gnuconfig
-    - pkg-config
   host:
     - hepmc2
     - hepmc3
-  run:
-    - ${{ pin_compatible('hepmc2', upper_bound="x.x.x") }}
-    - ${{ pin_compatible('hepmc3', upper_bound="x.x.x") }}
   run_exports:
     - ${{ pin_subpackage('tauloa', upper_bound='x.x.x') }}
 
